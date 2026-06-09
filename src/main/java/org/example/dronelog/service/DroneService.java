@@ -3,27 +3,29 @@ package org.example.dronelog.service;
 import org.example.dronelog.dto.DroneRequestDTO;
 import org.example.dronelog.dto.DroneResponseDTO;
 import org.example.dronelog.exception.RecursoNaoEncontradoException;
+import org.example.dronelog.exception.RegraDeNegocioException;
 import org.example.dronelog.model.Drone;
 import org.example.dronelog.repository.DroneRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class DroneService {
 
-    private final DroneRepository droneRepository;
+    @Autowired
+    private DroneRepository droneRepository;
 
-    public DroneService(DroneRepository droneRepository) {
-        this.droneRepository = droneRepository;
-    }
 
     public List<DroneResponseDTO> listar(Boolean disponivel) {
-        List<Drone> drones;
+        List<Drone> drones = new ArrayList<>();
 
         if (disponivel == null) {
             drones = droneRepository.findAll();
-        } else {
+        }
+        if (disponivel == true || disponivel == false) {
             drones = droneRepository.findByDisponivel(disponivel);
         }
 
@@ -45,21 +47,33 @@ public class DroneService {
     }
 
     public DroneResponseDTO atualizar(Long id, DroneRequestDTO dto) {
-        Drone drone = buscarDrone(id);
+        Drone existente = buscarDrone(id);
 
         // TODO: revisar quais campos precisam entrar na atualização.
-        drone.setIdentificador(dto.identificador());
+        existente.setIdentificador(dto.identificador());
+        existente.setModelo(dto.modelo());
+        existente.setAutonomiaMinutos(dto.autonomiaMinutos());
+        existente.setDisponivel(dto.disponivel() != null ? dto.disponivel() : true);
 
-        return toResponse(droneRepository.save(drone));
+        DroneResponseDTO novoDrone = toResponse(droneRepository.save(existente));
+
+        return novoDrone;
     }
 
     public void deletar(Long id) {
         Drone drone = buscarDrone(id);
         // TODO: pensar no histórico antes da remoção.
-        droneRepository.delete(drone);
+        // Se o drone estiver relacionado a alguma missão, não é permitido deletar
+        if (!drone.getMissoes().isEmpty()) {
+            return;
+        }
+
+        if (drone.getMissoes().isEmpty()) {
+            droneRepository.delete(drone);
+        }
     }
 
-    public Drone buscarDrone(Long id) {
+    private Drone buscarDrone(Long id) {
         return droneRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Drone não encontrado."));
     }
@@ -67,13 +81,10 @@ public class DroneService {
     private DroneResponseDTO toResponse(Drone drone) {
         return new DroneResponseDTO(
                 drone.getIdDrone(),
-                //TODO: buscar atributos do drone conforme registro.
-                null,
-                null,
-                null,
-                null
-
-
+                drone.getIdentificador(),
+                drone.getModelo(),
+                drone.getAutonomiaMinutos(),
+                drone.getDisponivel()
         );
     }
 }

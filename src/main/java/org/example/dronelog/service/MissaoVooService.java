@@ -6,6 +6,7 @@ import org.example.dronelog.exception.RecursoNaoEncontradoException;
 import org.example.dronelog.model.MissaoVoo;
 import org.example.dronelog.model.StatusMissao;
 import org.example.dronelog.repository.MissaoVooRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -15,16 +16,12 @@ import java.util.List;
 public class MissaoVooService {
 
     //TODO: completar ou alterar.
-    private final MissaoVooRepository missaoVooRepository;
-    private final PilotoService pilotoService;
+    @Autowired
+    private MissaoVooRepository missaoVooRepository;
 
-
-    public MissaoVooService(MissaoVooRepository missaoVooRepository, PilotoService pilotoService) {
-        this.missaoVooRepository = missaoVooRepository;
-        this.pilotoService = pilotoService;
-
-    }
-
+    @Autowired
+    private PilotoService pilotoService;
+    
     public List<MissaoVooResponseDTO> listar(StatusMissao status, String localOperacao, LocalDate dataPrevista) {
         // TODO: construir a listagem e os filtros necessários.
         return List.of();

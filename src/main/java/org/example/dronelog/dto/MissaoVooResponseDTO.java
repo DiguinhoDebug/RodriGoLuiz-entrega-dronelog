@@ -15,5 +15,4 @@ public record MissaoVooResponseDTO(
         String pilotoNome,
         Long droneId,
         String droneIdentificador
-) {
-}
+) {}

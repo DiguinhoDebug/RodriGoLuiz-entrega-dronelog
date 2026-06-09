@@ -13,8 +13,8 @@ public class SwaggerConfig {
         // TODO: deixar a documentação compatível com o tema da API.
         return new OpenAPI()
                 .info(new Info()
-                        .title("")
+                        .title("Sistema DroneLog")
                         .version("1.0")
-                        .description(""));
+                        .description("A DroneLog é focada em registrar operações de mapeamento, inspeção e monitoramento com drones."));
     }
 }

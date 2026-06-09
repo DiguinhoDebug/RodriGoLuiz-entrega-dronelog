@@ -6,5 +6,4 @@ public record DroneResponseDTO(
         String modelo,
         Integer autonomiaMinutos,
         Boolean disponivel
-) {
-}
+) {}
