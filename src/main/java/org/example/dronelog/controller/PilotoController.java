@@ -1,6 +1,7 @@
 package org.example.dronelog.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.example.dronelog.dto.DroneRequestDTO;
 import org.example.dronelog.dto.DroneResponseDTO;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = "Pilotos", description = "Rotas para gerenciamento de pilotos")
 @RestController
 @RequestMapping("/pilotos")
 public class PilotoController {

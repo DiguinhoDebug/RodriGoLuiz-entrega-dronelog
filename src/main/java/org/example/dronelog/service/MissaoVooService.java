@@ -3,7 +3,9 @@ package org.example.dronelog.service;
 import org.example.dronelog.dto.MissaoVooRequestDTO;
 import org.example.dronelog.dto.MissaoVooResponseDTO;
 import org.example.dronelog.exception.RecursoNaoEncontradoException;
+import org.example.dronelog.model.Drone;
 import org.example.dronelog.model.MissaoVoo;
+import org.example.dronelog.model.Piloto;
 import org.example.dronelog.model.StatusMissao;
 import org.example.dronelog.repository.MissaoVooRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,35 +17,64 @@ import java.util.List;
 @Service
 public class MissaoVooService {
 
-    //TODO: completar ou alterar.
     @Autowired
     private MissaoVooRepository missaoVooRepository;
 
     @Autowired
     private PilotoService pilotoService;
-    
+
+    @Autowired
+    private DroneService droneService;
+
     public List<MissaoVooResponseDTO> listar(StatusMissao status, String localOperacao, LocalDate dataPrevista) {
         // TODO: construir a listagem e os filtros necessários.
         return List.of();
     }
 
     public MissaoVooResponseDTO buscarPorId(Long id) {
-        // TODO: localizar e converter a missão.
-        return null;
+        MissaoVoo missaoVoo = buscarMissao(id);
+        return toResponse(missaoVoo);
     }
 
     public MissaoVooResponseDTO cadastrar(MissaoVooRequestDTO dto) {
-        // TODO: montar a entidade, preencher dados simples e resolver vínculos.
-        return null;
+        Drone drone = droneService.buscarPorId(dto.droneId());
+        Piloto piloto = pilotoService.buscarPorId(dto.pilotoId());
+        MissaoVoo missaoVoo = new MissaoVoo();
+
+        missaoVoo.setTitulo(dto.titulo());
+        missaoVoo.setLocalOperacao(dto.localOperacao());
+        missaoVoo.setDataPrevista(dto.dataPrevista());
+        missaoVoo.setAreaMapeadaKm2(dto.areaMapeadaKm2());
+        missaoVoo.setStatus(dto.status());
+        missaoVoo.setPiloto(piloto);
+        missaoVoo.setDrone(drone);
+
+        MissaoVooResponseDTO salvo = toResponse(missaoVooRepository.save(missaoVoo));
+
+        return salvo;
     }
 
     public MissaoVooResponseDTO atualizar(Long id, MissaoVooRequestDTO dto) {
-        // TODO: recuperar o registro existente e aplicar alterações permitidas.
-        return null;
+        Drone drone = droneService.buscarPorId(dto.droneId());
+        Piloto piloto = pilotoService.buscarPorId(dto.pilotoId());
+        MissaoVoo existente = buscarPorId(id);
+
+        existente.setTitulo(dto.titulo());
+        existente.setLocalOperacao(dto.localOperacao());
+        existente.setDataPrevista(dto.dataPrevista());
+        existente.setAreaMapeadaKm2(dto.areaMapeadaKm2());
+        existente.setStatus(dto.status());
+        existente.setPiloto(piloto);
+        existente.setDrone(drone);
+
+        MissaoVooResponseDTO atualizado = toResponse(missaoVooRepository.save(existente));
+
+        return atualizado;
     }
 
     public void deletar(Long id) {
-        // TODO: remover o registro correto.
+        MissaoVoo deletar = buscarMissao(id);
+        missaoVooRepository.delete(deletar);
     }
 
     private MissaoVoo buscarMissao(Long id) {
@@ -52,7 +83,17 @@ public class MissaoVooService {
     }
 
     private MissaoVooResponseDTO toResponse(MissaoVoo missao) {
-        // TODO: transformar a entidade em resposta sem expor objetos inteiros.
-        return null;
+        return new MissaoVooResponseDTO(
+                missao.getIdMissao(),
+                missao.getTitulo(),
+                missao.getLocalOperacao(),
+                missao.getDataPrevista(),
+                missao.getAreaMapeadaKm2(),
+                missao.getStatus(),
+                missao.getPiloto().getIdPiloto(),
+                missao.getPiloto().getNome(),
+                missao.getDrone().getIdDrone(),
+                missao.getDrone().getIdentificador()
+        );
     }
 }
