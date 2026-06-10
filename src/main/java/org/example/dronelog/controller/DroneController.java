@@ -42,14 +42,12 @@ public class DroneController {
     @Operation(summary = "Atualizar o cadastro de um drone")
     @PutMapping("/{id}")
     public DroneResponseDTO atualizar(@PathVariable Long id, @RequestBody @Valid DroneRequestDTO dto) {
-        // TODO: conferir se a atualização segue o mesmo padrão do cadastro.
         return droneService.atualizar(id, dto);
     }
 
     @Operation(summary = "Deletar drones que não possuam missões cadastradas")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        // TODO: verificar se existe alguma regra antes de remover.
         droneService.deletar(id);
         return ResponseEntity.noContent().build();
     }

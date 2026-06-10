@@ -49,7 +49,6 @@ public class DroneService {
     public DroneResponseDTO atualizar(Long id, DroneRequestDTO dto) {
         Drone existente = buscarDrone(id);
 
-        // TODO: revisar quais campos precisam entrar na atualização.
         existente.setIdentificador(dto.identificador());
         existente.setModelo(dto.modelo());
         existente.setAutonomiaMinutos(dto.autonomiaMinutos());
@@ -62,8 +61,13 @@ public class DroneService {
 
     public void deletar(Long id) {
         Drone drone = buscarDrone(id);
-        // TODO: pensar no histórico antes da remoção.
-        // Se o drone estiver relacionado a alguma missão, não é permitido deletar
+        if (!drone.getMissoes().isEmpty()) {
+            return;
+        }
+
+        if (drone.getMissoes().isEmpty()) {
+            droneRepository.delete(drone);
+        }
 
     }
 

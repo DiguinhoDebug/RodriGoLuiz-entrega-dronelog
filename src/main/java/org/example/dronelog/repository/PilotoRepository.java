@@ -2,11 +2,12 @@ package org.example.dronelog.repository;
 
 import org.example.dronelog.model.Piloto;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public interface PilotoRepository extends JpaRepository<Piloto, Long> {
 
-    // TODO: criar uma consulta simples para apoiar a listagem.
     List<Piloto> findByNomeContainingIgnoreCase(String nome);
 }

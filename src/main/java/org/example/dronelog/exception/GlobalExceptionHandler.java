@@ -24,8 +24,4 @@ public class GlobalExceptionHandler {
         erro.put("erro", ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
     }
-
-    //TODO: tratar recurso não encontrado (NOT_FOUND)
-
-    // TODO: avaliar se algum erro comum ainda chega sem tratamento adequado.
 }

@@ -12,7 +12,6 @@ import org.example.dronelog.model.StatusMissao;
 import java.time.LocalDate;
 
 public record MissaoVooRequestDTO(
-        //TODO: pedir atributos para criar registro.
     @NotBlank(message = "Insira o título da missão")
     String titulo,
 

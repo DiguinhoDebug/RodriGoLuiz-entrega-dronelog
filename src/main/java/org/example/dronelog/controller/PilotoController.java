@@ -24,7 +24,6 @@ public class PilotoController {
     @Operation(summary = "Lista todos os pilotos (permite buscar por nome)")
     @GetMapping("/listar/{nome}")
     public List<PilotoResponseDTO> listar(@RequestParam(required = false) String nome) {
-        // TODO: adaptar a listagem para aceitar uma consulta simples.
         return pilotoService.listar(nome);
     }
 
@@ -44,14 +43,12 @@ public class PilotoController {
     @Operation(summary = "Atualizar cadastro de um piloto")
     @PutMapping("/{id}")
     public PilotoResponseDTO atualizar(@PathVariable Long id, @RequestBody @Valid PilotoRequestDTO dto) {
-        // TODO: finalizar o fluxo de atualização.
         return pilotoService.atualizar(id, dto);
     }
 
     @Operation(summary = "Deletar um piloto que não tenha nenhuma missão cadastrada")
     @DeleteMapping("/{id}")
     public void deletar(@PathVariable Long id) {
-        // TODO: encaminhar a remoção para a camada adequada.
         pilotoService.deletar(id);
     }
 }

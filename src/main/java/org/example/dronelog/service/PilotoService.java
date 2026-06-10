@@ -14,12 +14,10 @@ import java.util.List;
 @Service
 public class PilotoService {
 
-    //TODO: colocar construtor para chamar métodos.
     @Autowired
     private PilotoRepository pilotoRepository;
 
     public List<PilotoResponseDTO> listar(String nome) {
-        // TODO: usar o parâmetro recebido quando fizer sentido.
         List<PilotoResponseDTO> resposta = new ArrayList<>();
         if (!nome.isEmpty()) {
             resposta = pilotoRepository.findByNomeContainingIgnoreCase(nome).stream().map(this::toResponse).toList();
@@ -38,15 +36,12 @@ public class PilotoService {
     public PilotoResponseDTO cadastrar(PilotoRequestDTO dto) {
         Piloto piloto = new Piloto();
 
-        // TODO: transportar os dados recebidos para a entidade.
-
         return toResponse(pilotoRepository.save(piloto));
     }
 
     public PilotoResponseDTO atualizar(Long id, PilotoRequestDTO dto) {
         Piloto existente = buscarPiloto(id);
 
-        // TODO: atualizar os campos corretos sem criar outro registro.
         existente.setNome(dto.nome());
         existente.setRegistroAnac(dto.registroAnac());
         existente.setEmail(dto.email());
@@ -67,17 +62,14 @@ public class PilotoService {
         if (piloto.getMissoes().isEmpty()) {
             pilotoRepository.delete(piloto);
         }
-        // TODO: decidir como tratar pilotos com missões vinculadas.
     }
 
     private Piloto buscarPiloto(Long id) {
-        //TODO: fazer o return.
         return pilotoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Piloto não encontrado"));
     }
 
     private PilotoResponseDTO toResponse(Piloto piloto) {
-        // TODO: montar o DTO de saída com os dados necessários.
         return new PilotoResponseDTO(
                 piloto.getIdPiloto(),
                 piloto.getNome(),

@@ -10,7 +10,6 @@ public class SwaggerConfig {
 
     @Bean
     public OpenAPI customOpenAPI() {
-        // TODO: deixar a documentação compatível com o tema da API.
         return new OpenAPI()
                 .info(new Info()
                         .title("Sistema DroneLog")

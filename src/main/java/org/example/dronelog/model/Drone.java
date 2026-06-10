@@ -21,7 +21,6 @@ public class Drone {
     private Integer autonomiaMinutos;
     private Boolean disponivel;
 
-    // TODO: ajustar o lado adequado para histórico de missões
     @OneToMany(mappedBy = "drone")
     private List<MissaoVoo> missoes = new ArrayList<>();
 

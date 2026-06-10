@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record PilotoRequestDTO(
-        //TODO: colocar atributos que serão requisitados para registro.
         @NotBlank(message = "Insira o nome do piloto")
         String nome,
 
