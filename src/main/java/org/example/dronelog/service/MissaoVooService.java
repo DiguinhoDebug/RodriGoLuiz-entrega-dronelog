@@ -36,41 +36,41 @@ public class MissaoVooService {
         return toResponse(missaoVoo);
     }
 
-    public MissaoVooResponseDTO cadastrar(MissaoVooRequestDTO dto) {
-        Drone drone = droneService.buscarPorId(dto.droneId());
-        Piloto piloto = pilotoService.buscarPorId(dto.pilotoId());
-        MissaoVoo missaoVoo = new MissaoVoo();
+//    public MissaoVooResponseDTO cadastrar(MissaoVooRequestDTO dto) {
+//        Drone drone = droneService.buscarPorId(dto.droneId());
+//        Piloto piloto = pilotoService.buscarPorId(dto.pilotoId());
+//        MissaoVoo missaoVoo = new MissaoVoo();
+//
+//        missaoVoo.setTitulo(dto.titulo());
+//        missaoVoo.setLocalOperacao(dto.localOperacao());
+//        missaoVoo.setDataPrevista(dto.dataPrevista());
+//        missaoVoo.setAreaMapeadaKm2(dto.areaMapeadaKm2());
+//        missaoVoo.setStatus(dto.status());
+//        missaoVoo.setPiloto(piloto);
+//        missaoVoo.setDrone(drone);
+//
+//        MissaoVooResponseDTO salvo = toResponse(missaoVooRepository.save(missaoVoo));
+//
+//        return salvo;
+//    }
 
-        missaoVoo.setTitulo(dto.titulo());
-        missaoVoo.setLocalOperacao(dto.localOperacao());
-        missaoVoo.setDataPrevista(dto.dataPrevista());
-        missaoVoo.setAreaMapeadaKm2(dto.areaMapeadaKm2());
-        missaoVoo.setStatus(dto.status());
-        missaoVoo.setPiloto(piloto);
-        missaoVoo.setDrone(drone);
-
-        MissaoVooResponseDTO salvo = toResponse(missaoVooRepository.save(missaoVoo));
-
-        return salvo;
-    }
-
-    public MissaoVooResponseDTO atualizar(Long id, MissaoVooRequestDTO dto) {
-        Drone drone = droneService.buscarPorId(dto.droneId());
-        Piloto piloto = pilotoService.buscarPorId(dto.pilotoId());
-        MissaoVoo existente = buscarPorId(id);
-
-        existente.setTitulo(dto.titulo());
-        existente.setLocalOperacao(dto.localOperacao());
-        existente.setDataPrevista(dto.dataPrevista());
-        existente.setAreaMapeadaKm2(dto.areaMapeadaKm2());
-        existente.setStatus(dto.status());
-        existente.setPiloto(piloto);
-        existente.setDrone(drone);
-
-        MissaoVooResponseDTO atualizado = toResponse(missaoVooRepository.save(existente));
-
-        return atualizado;
-    }
+//    public MissaoVooResponseDTO atualizar(Long id, MissaoVooRequestDTO dto) {
+//        Drone drone = droneService.buscarPorId(dto.droneId());
+//        Piloto piloto = pilotoService.buscarPorId(dto.pilotoId());
+//        MissaoVoo existente = buscarPorId(id);
+//
+//        existente.setTitulo(dto.titulo());
+//        existente.setLocalOperacao(dto.localOperacao());
+//        existente.setDataPrevista(dto.dataPrevista());
+//        existente.setAreaMapeadaKm2(dto.areaMapeadaKm2());
+//        existente.setStatus(dto.status());
+//        existente.setPiloto(piloto);
+//        existente.setDrone(drone);
+//
+//        MissaoVooResponseDTO atualizado = toResponse(missaoVooRepository.save(existente));
+//
+//        return atualizado;
+//    }
 
     public void deletar(Long id) {
         MissaoVoo deletar = buscarMissao(id);
