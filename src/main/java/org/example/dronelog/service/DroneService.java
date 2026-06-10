@@ -64,13 +64,7 @@ public class DroneService {
         Drone drone = buscarDrone(id);
         // TODO: pensar no histórico antes da remoção.
         // Se o drone estiver relacionado a alguma missão, não é permitido deletar
-        if (!drone.getMissoes().isEmpty()) {
-            return;
-        }
 
-        if (drone.getMissoes().isEmpty()) {
-            droneRepository.delete(drone);
-        }
     }
 
     private Drone buscarDrone(Long id) {
